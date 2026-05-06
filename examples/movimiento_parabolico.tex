@@ -1,0 +1,93 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,decorations.markings,angles,quotes,calc}
+\begin{document}
+\begin{tikzpicture}[
+  x=1.0cm, y=1.0cm,
+  >={Stealth[length=4mm]},
+  thick,
+  vel/.style={->,very thick,blue!65!black},
+  velcomp/.style={->,thick,blue!40!black,dashed},
+  gravedad/.style={->,very thick,red!75!black},
+  ejes/.style={->,gray,thick},
+  trayec/.style={very thick,purple!70!black},
+]
+
+% --- Axes ---
+\draw[ejes] (-0.6,0) -- (10.5,0) node[right,black,font=\large] {$x$};
+\draw[ejes] (0,-0.5) -- (0,5.0)  node[above,black,font=\large] {$y$};
+
+% --- Ground hatching ---
+\foreach \x in {-0.3,0.3,...,9.5}{
+  \draw[gray] (\x,0) -- ({\x-0.2},-0.3);
+}
+
+% --- Trajectory: parabola peaking at (4,3) from (0,0) to (8,0) ---
+\draw[trayec] plot[smooth,domain=0:8,samples=80] (\x,{3*(1-((\x-4)/4)^2)});
+
+% --- Key points ---
+\coordinate (P0) at (0,0);
+\coordinate (Ph) at (4,3);
+\coordinate (Pf) at (8,0);
+\fill[purple!70!black] (P0) circle (0.10);
+\fill[purple!70!black] (Ph) circle (0.10);
+\fill[purple!70!black] (Pf) circle (0.10);
+
+% --- Initial velocity v0 at angle theta_0 = 60 degrees ---
+\def\thz{60}
+\coordinate (V0tip) at ({2.0*cos(\thz)},{2.0*sin(\thz)});
+\draw[vel] (P0) -- (V0tip);
+\node[blue!60!black,font=\Large] at ($(V0tip)+(0.3,0.3)$) {$\vec{v}_0$};
+
+% Components of v0 (parallelogram)
+\coordinate (Vx) at ({2.0*cos(\thz)},0);
+\draw[velcomp] (P0) -- (Vx);
+\draw[velcomp] (Vx) -- (V0tip);
+\node[blue!40!black,font=\small] at ($(P0)!0.5!(Vx)+(0,0.22)$) {$v_{0x}$};
+\node[blue!40!black,font=\small] at ($(Vx)+(0.30,0.85)$) {$v_{0y}$};
+
+% Angle theta_0 between x-axis and v0
+\coordinate (Xref) at (1.5,0);
+\pic[draw,->,"$\theta_0$",font=\large,
+     angle radius=0.85cm,angle eccentricity=1.45,thick]
+   {angle=Xref--P0--V0tip};
+
+% --- Velocity at apex: pure horizontal v_x ---
+\coordinate (VhTip) at ({4+1.0},3);
+\draw[vel] (Ph) -- (VhTip);
+\node[blue!60!black,font=\Large] at ($(VhTip)+(0.45,0.3)$) {$\vec{v}=v_{0x}\hat{\imath}$};
+
+% --- Velocity at landing: reflected vector ---
+\coordinate (VfTip) at ({8+2.0*cos(\thz)},{-2.0*sin(\thz)});
+\draw[vel] (Pf) -- (VfTip);
+\node[blue!60!black,font=\Large] at ($(VfTip)+(0.3,-0.3)$) {$\vec{v}_f$};
+
+% --- Gravity vectors at the three points (highlight at apex) ---
+\draw[gravedad] (Ph) -- ($(Ph)+(0,-1.1)$);
+\node[red!75!black,font=\Large] at ($(Ph)+(-0.45,-0.7)$) {$\vec{g}$};
+\draw[gravedad,opacity=0.45] (P0) -- ($(P0)+(0,-1.1)$);
+\draw[gravedad,opacity=0.45] (Pf) -- ($(Pf)+(0,-1.1)$);
+
+% --- Max height H ---
+\draw[<->,thick,gray] (-0.55,0) -- (-0.55,3);
+\node[gray,font=\large] at (-0.95,1.5) {$H$};
+\draw[dashed,gray] (-0.55,3) -- (Ph);
+
+% --- Range R ---
+\draw[<->,thick,gray] (0,-1.6) -- (8,-1.6);
+\node[gray,font=\large] at (4,-1.95) {$R$};
+\draw[dashed,gray] (8,0) -- (8,-1.6);
+\draw[dashed,gray] (0,-0.4) -- (0,-1.6);
+
+% --- Legend (below) ---
+\node[align=left,draw,rounded corners,fill=yellow!10,inner sep=10pt,font=\small]
+  at (4.5,-3.6)
+  {\textbf{Movimiento parab\'olico} (sin rozamiento)\\[3pt]
+   $v_x(t)=v_0\cos\theta_0$ \;(constante)\quad
+   $v_y(t)=v_0\sin\theta_0 - g\,t$\\[2pt]
+   $H=\dfrac{v_0^2\sin^2\theta_0}{2g}$ \qquad
+   $R=\dfrac{v_0^2\sin(2\theta_0)}{g}$\\[3pt]
+   $\vec{g}$ act\'ua siempre vertical hacia abajo; $v_x$ no cambia, solo $v_y$.};
+
+\end{tikzpicture}
+\end{document}

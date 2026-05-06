@@ -1,0 +1,67 @@
+% =====================================================================
+% Starter template for tikz-figures skill.
+% Calibrated for legible physics / geometry diagrams compiled with pdflatex.
+%
+% Usage:
+%   1. Save as /tmp/<topic>.tex
+%   2. cd /tmp && pdflatex -interaction=nonstopmode -halt-on-error <topic>.tex
+%   3. open -a Preview /tmp/<topic>.pdf
+%
+% Conventions enforced here:
+%   - Generous canvas (x=1.4cm, y=1.4cm) and 12pt border
+%   - Calc library loaded => use $(A)+(dx,dy)$ for offsets, NOT positioning's `above left=...`
+%   - Named coordinates required for \pic{angle=A--O--B}
+%   - No \text{} (amsmath not loaded); write words directly outside math mode
+%
+% Replace the EXAMPLE block below with your figure.
+% =====================================================================
+
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{amsmath}                              % \dfrac, \text{}, \boxed, align*
+\usetikzlibrary{arrows.meta,decorations.markings,angles,quotes,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1.4cm, y=1.4cm,
+  >={Stealth[length=4mm]},
+  thick,
+  vec/.style={->,very thick},
+  campo/.style={->,blue!70!black,thick},
+  loop/.style={red!70!black,very thick},
+]
+
+% --- Named coordinates (declare ALL points before referencing them) ---
+\coordinate (O) at (0,0);
+% \coordinate (A) at (...);
+% \coordinate (B) at (...);
+
+% --- Axes ---
+\draw[->,gray] (-2.5,0) -- (2.5,0) node[right,black,font=\large] {$x$};
+\draw[->,gray] (0,-2.5) -- (0,2.5) node[above,black,font=\large] {$y$};
+\draw[thick] (0,0) circle (0.10);
+\fill (0,0) circle (0.04);
+\node[below right,font=\small] at (0.15,-0.1) {$\hat{k}$ (sale)};
+
+% --- (Optional) ambient field in side bands ---
+% \foreach \x in {-7.5,-6.0,-4.5}{ \draw[campo] (\x,-3.2) -- (\x,4.0); }
+% \foreach \x in { 4.5, 6.0, 7.5}{ \draw[campo] (\x,-3.2) -- (\x,4.0); }
+
+% --- (Optional) primary vector with offset label ---
+% \coordinate (V) at (1.5,1.5);
+% \draw[vec,red!60!black] (O) -- (V);
+% \node[red!60!black,font=\large] at ($(V)+(-0.4,0.4)$) {$\vec{v}$};
+
+% --- (Optional) angle pic between two named coordinates ---
+% \pic[draw,->,"$\theta$",font=\large,
+%      angle radius=1.3cm,angle eccentricity=1.35,thick]
+%    {angle=A--O--B};
+
+% --- (Optional) legend node, placed clear of the diagram ---
+% \node[align=left,draw,rounded corners,fill=yellow!10,inner sep=10pt,font=\small]
+%   at (-5,-3)
+%   {Legend line 1\\
+%    Legend line 2\\[2pt]
+%    Headline formula};
+
+\end{tikzpicture}
+\end{document}

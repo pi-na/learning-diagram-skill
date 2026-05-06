@@ -1,0 +1,69 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usetikzlibrary{arrows.meta,decorations.markings,angles,quotes,calc}
+\begin{document}
+\begin{tikzpicture}[
+  x=1.0cm, y=1.0cm,
+  >={Stealth[length=4mm]},
+  thick,
+  rayo/.style={->,very thick,red!75!black},
+]
+
+% --- Two media as tinted bands ---
+\fill[blue!8]  (-5,0)  rectangle (5, 4);
+\fill[blue!22] (-5,-4) rectangle (5, 0);
+\draw[thick] (-5,0) -- (5,0);
+\draw[thick,dashed] (0,-3.5) -- (0,3.5);
+
+% Media labels (right side, clear of rays)
+\node[font=\Large] at (4.3, 3.5) {$n_1$};
+\node[font=\Large] at (4.3,-3.5) {$n_2$};
+\node[font=\small,gray] at (4.3, 2.95) {(menos denso)};
+\node[font=\small,gray] at (4.3,-2.95) {(m\'as denso)};
+
+\coordinate (O) at (0,0);
+
+% --- Incident ray (upper-left into O) ---
+\def\thi{40}
+\coordinate (I) at ({-4*sin(\thi)},{ 4*cos(\thi)});
+\draw[rayo] (I) -- (O);
+
+% --- Reflected ray (O into upper-right) ---
+\coordinate (R) at ({ 4*sin(\thi)},{ 4*cos(\thi)});
+\draw[rayo] (O) -- (R);
+
+% --- Refracted ray (O into lower-right; n2>n1 so bent toward normal) ---
+\def\tht{25.37}    % asin(sin(40)/1.5) for n1=1, n2=1.5
+\coordinate (T) at ({ 4*sin(\tht)},{-4*cos(\tht)});
+\draw[rayo] (O) -- (T);
+
+% --- Reference points for angle pics ---
+\coordinate (Nup)   at (0, 2.5);
+\coordinate (Ndown) at (0,-2.5);
+
+% --- Angle arcs ---
+\pic[draw,->,"$\theta_i$",font=\Large,
+     angle radius=1.2cm,angle eccentricity=1.45,thick]
+   {angle=Nup--O--I};
+
+\pic[draw,->,"$\theta_r$",font=\Large,
+     angle radius=1.2cm,angle eccentricity=1.45,thick]
+   {angle=R--O--Nup};
+
+\pic[draw,->,"$\theta_t$",font=\Large,
+     angle radius=1.5cm,angle eccentricity=1.30,thick,blue!50!black]
+   {angle=Ndown--O--T};
+
+% --- Normal label ---
+\node[font=\small,gray] at (0.55, 3.35) {normal};
+
+% --- Legend ---
+\node[align=left,draw,rounded corners,fill=yellow!10,inner sep=10pt,font=\small]
+  at (0,-5.7)
+  {\textbf{Ley de Snell:} $\;n_1\sin\theta_i = n_2\sin\theta_t$\\[3pt]
+   $\theta_i$: \'angulo de incidencia (rayo incidente vs.\ normal)\\
+   $\theta_r=\theta_i$: \'angulo de reflexi\'on\\
+   $\theta_t$: \'angulo de refracci\'on (rayo refractado vs.\ normal)\\[3pt]
+   Aqu\'i $n_2>n_1$ $\Rightarrow$ el rayo se acerca a la normal al entrar al medio m\'as denso.};
+
+\end{tikzpicture}
+\end{document}

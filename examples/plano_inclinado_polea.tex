@@ -1,0 +1,87 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usetikzlibrary{arrows.meta,decorations.markings,angles,quotes,calc}
+\begin{document}
+\begin{tikzpicture}[
+  x=1.2cm, y=1.2cm,
+  >={Stealth[length=4mm]},
+  thick,
+  peso/.style={->,very thick,black!80},
+  normal/.style={->,very thick,green!55!black},
+  friccion/.style={->,very thick,orange!85!black},
+  cuerda/.style={->,very thick,blue!65!black},
+]
+
+\def\al{30}
+\def\L{7}
+\coordinate (A) at (0,0);
+\coordinate (B) at ({\L*cos(\al)},0);
+\coordinate (C) at ({\L*cos(\al)},{\L*sin(\al)});
+
+% Hatched ground
+\foreach \x in {-0.4,0,0.4,...,7.6}{
+  \draw[gray] (\x,0) -- ({\x-0.25},-0.35);
+}
+\draw[thick] (-0.5,0) -- (8.0,0);
+
+% Inclined plane (filled)
+\fill[gray!12] (A) -- (B) -- (C) -- cycle;
+\draw[thick] (A) -- (C);
+\draw[thick] (B) -- (C);
+
+% Angle alpha at base
+\coordinate (Aref) at (1.5,0);
+\pic[draw,->,"$\alpha$",font=\large,angle radius=0.9cm,angle eccentricity=1.3]
+   {angle=Aref--A--C};
+
+% Pulley at top corner
+\draw[thick,fill=gray!40] (C) circle (0.22);
+\fill[black] (C) circle (0.05);
+
+% Block on incline (mid-way)
+\coordinate (P) at ($(A)!0.5!(C)$);
+\begin{scope}[shift={(P)},rotate=\al]
+  \draw[fill=brown!30,thick] (-0.45,0) rectangle (0.45,0.6);
+  \node[font=\small] at (0,0.30) {$m_1$};
+  \coordinate (Brope) at (0.45,0.30);
+\end{scope}
+
+% Hanging mass m2
+\coordinate (M2c) at ({\L*cos(\al)+0.5},{\L*sin(\al)-1.7});
+\draw[thick,fill=brown!30] ($(M2c)+(-0.4,-0.35)$) rectangle ($(M2c)+(0.4,0.35)$);
+\node[font=\small] at (M2c) {$m_2$};
+
+% Rope: incline side + vertical drop
+\draw[thick,brown!60!black] (Brope) -- (C);
+\draw[thick,brown!60!black] ($(C)+(0.22,0)$) -- ($(M2c)+(0,0.35)$);
+
+% --- Forces on m1 (drawn from P, block bottom-center on incline) ---
+\draw[peso] (P) -- ($(P)+(0,-1.6)$);
+\node[black,font=\large] at ($(P)+(0.55,-1.45)$) {$\vec{W_1}=m_1\vec{g}$};
+
+\draw[normal] (P) -- ($(P)+({-1.4*sin(\al)},{1.4*cos(\al)})$);
+\node[green!50!black,font=\large] at ($(P)+({-1.4*sin(\al)-0.25},{1.4*cos(\al)+0.25})$) {$\vec{N}$};
+
+\draw[cuerda] (P) -- ($(P)+({1.7*cos(\al)},{1.7*sin(\al)})$);
+\node[blue!60!black,font=\large] at ($(P)+({1.7*cos(\al)+0.25},{1.7*sin(\al)+0.30})$) {$\vec{T}$};
+
+\draw[friccion] (P) -- ($(P)+({-1.0*cos(\al)},{-1.0*sin(\al)})$);
+\node[orange!75!black,font=\large] at ($(P)+({-1.0*cos(\al)-0.30},{-1.0*sin(\al)-0.25})$) {$\vec{f}$};
+
+% --- Forces on m2 ---
+\draw[peso] (M2c) -- ($(M2c)+(0,-1.4)$);
+\node[black,font=\large] at ($(M2c)+(0.6,-1.3)$) {$\vec{W_2}=m_2\vec{g}$};
+
+\draw[cuerda] ($(M2c)+(0,0.35)$) -- ($(M2c)+(0,1.4)$);
+\node[blue!60!black,font=\large] at ($(M2c)+(0.35,1.3)$) {$\vec{T}$};
+
+% --- Legend ---
+\node[align=left,draw,rounded corners,fill=yellow!10,inner sep=10pt,font=\small]
+  at (1.6,-2.8)
+  {Bloque $m_1$ sobre plano inclinado conectado por cuerda y polea ideal a masa colgante $m_2$.\\[2pt]
+   $\vec{W}_i = m_i\vec{g}$ : pesos verticales\\
+   $\vec{N}$ : normal al plano (perpendicular a la superficie)\\
+   $\vec{T}$ : tensi\'on de la cuerda (igual a ambos lados de la polea)\\
+   $\vec{f}$ : fricci\'on sobre el plano (opuesta al movimiento)};
+
+\end{tikzpicture}
+\end{document}
